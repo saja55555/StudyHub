@@ -1,0 +1,13 @@
+{
+  "name": "studyhub-server",
+  "version": "1.0.0",
+  "description": "خادم Node.js لحفظ بيانات نموذج إضافة المادة في ملف إكسل",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "exceljs": "^4.4.0"
+  }
+}

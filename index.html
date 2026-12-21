@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- تحديد  واتجاه  اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- إعدادات الصفحة: ترميز الحروف وضبط حجم العرض وعنوان الصفحة -->
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Hub - الرئيسية</title>
+  <!-- ربط ملف CSS المسؤول عن تنسيق الموقع -->
+  <link rel="stylesheet" href="style.css">
+  <!-- ربط الموقع بخدمة Google Fonts لتحميل الخطوط المستخدمة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- تحميل مكتبة   التنسيقات الجاهزة -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- تحميل مكتبة  Icons لاستخدام  -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!--  ألوان وخطوط الموقع -->
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Cairo','Inter','sans-serif'] }, colors: {
+      lavender: {50:'#faf8ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe'},
+      royal: {600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065'}
+    }}}};
+  </script>
+</head>
+<body class="min-h-screen flex flex-col" data-page="home">
+ <!-- رأس موقع والشعار وأزرار التحكم -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-lavender-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!--  فتح القائمة الجانبية تنقل  صفحات  -->
+        <button type="button" id="menu-toggle-btn" onclick="toggleDrawer(true)" aria-label="فتح قائمة التنقل" class="hub-btn w-11 h-11 rounded-2xl bg-lavender-100 hover:bg-royal-800 text-royal-900 hover:text-white border border-lavender-200 flex items-center justify-center"><i class="ph-bold ph-list text-xl"></i></button>
+      <!-- شعار الموقع واسمه، وعند الضغط عليه ننتقل إلى الصفحة الرئيسية -->
+        <a href="index.html" class="flex items-center gap-2.5 text-right group">
+          <span class="w-10 h-10 rounded-2xl hub-gradient text-white flex items-center justify-center shadow-md group-hover:scale-105 transition"><i class="ph-fill ph-graduation-cap text-xl"></i></span>
+          <span><span class="block text-lg sm:text-xl font-extrabold text-royal-950 leading-none">Study Hub</span><span class="block text-[11px] font-bold text-royal-700 mt-0.5">برمجة وتحليل النظم</span></span>
+        </a>
+      </div>
+      <!-- زر فتح نافذة تسجيل دخول لوحة الأدمن -->
+      <button type="button" onclick="openAdminModal()" class="hub-btn px-3.5 py-2 rounded-xl bg-lavender-100 hover:bg-royal-800 text-royal-900 hover:text-white border border-lavender-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"><i class="ph-bold ph-shield-check text-base"></i><span>لوحة الأدمن</span></button>
+    </div>
+  </header>
+<!-- زر إغلاق القائمة الجانبية -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="drawer-backdrop fixed inset-0 z-50 bg-royal-950/45"></div>
+  <aside id="drawer-panel" aria-label="قائمة الأقسام" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-l border-lavender-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-lavender-100">
+        <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl hub-gradient text-white flex items-center justify-center"><i class="ph-fill ph-graduation-cap text-lg"></i></span><div><h2 class="text-base font-extrabold text-royal-950">Study Hub</h2><p class="text-[11px] text-gray-500">قائمة التنقل السريع</p></div></div>
+<!-- زر إغلاق القائمة الجانبية -->
+         <button type="button" onclick="toggleDrawer(false)" aria-label="إغلاق القائمة" class="w-9 h-9 rounded-xl bg-lavender-50 hover:bg-lavender-100 text-royal-900 flex items-center justify-center"><i class="ph-bold ph-x text-lg"></i></button>
+      </div>
+      <!-- التنقل بين صفحات الموقع -->
+      <nav class="space-y-2" aria-label="روابط الصفحات">
+        <a href="index.html" data-nav="home" class="nav-link active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold"><i class="ph-bold ph-house text-lg"></i><span>الرئيسية</span></a>
+        <a href="courses.html" data-nav="courses" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold"><i class="ph-bold ph-books text-lg"></i><span>الجداول والكتب والمصادر</span></a>
+        <a href="plan.html" data-nav="plan" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold"><i class="ph-bold ph-calculator text-lg"></i><span>الخطة الدراسية وحاسبة النسبة</span></a>
+        <a href="contact.html" data-nav="contact" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold"><i class="ph-bold ph-chat-teardrop-dots text-lg"></i><span>تواصل معنا والاقتراحات</span></a>
+      </nav>
+      <div class="pt-4 border-t border-lavender-100"><button type="button" onclick="toggleDrawer(false); openAdminModal()" class="hub-btn w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl hub-gradient text-white text-sm font-extrabold"><i class="ph-bold ph-lock-key text-base"></i><span>دخول لوحة الأدمن</span></button></div>
+    </div>
+    <div class="rounded-2xl bg-lavender-50 border border-lavender-200 p-3.5 text-xs text-royal-900"><p class="font-extrabold">قسم برمجة وتحليل النظم</p><p class="text-gray-600 mt-1">الفصول الدراسية من الأول إلى الثامن • كتب ومصادر دراسية</p></div>
+  </aside>
+
+ <!-- المحتوى الرئيسي للصفحة الرئيسية --> <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <section class="hub-gradient rainbow-spotlight tone-card rounded-3xl p-5 sm:p-7 text-white shadow-lg" data-spotlight="true">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2.5 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold"><i class="ph-fill ph-sparkle"></i><span>منصة Study Hub • قسم برمجة وتحليل النظم</span></span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+    <span class="typing-text typing-text-light"
+    aria-live="polite"
+    data-phrases='["مرحبًا بك في Study Hub لطلاب برمجة وتحليل النظم"]'>
+    </span>
+</h1>
+          <p class="text-white text-sm sm:text-base font-bold min-h-7"><span class="typing-text typing-text-light" aria-live="polite" data-phrases='["الجداول والكتب والمصادر.","الخطة الدراسية وحاسبة النسبة.","نموذج التواصل والاقتراحات."]'></span></p>
+          <p class="text-lavender-100 text-xs sm:text-sm leading-relaxed">منصة أكاديمية تجمع جداول المواد والكتب والمصادر للفصول الثمانية، والخطة الدراسية وحاسبة النسبة، ونموذج التواصل والاقتراحات.</p>
+        </div>
+        <div class="shrink-0"><img src="images/studyhub-banner.png" alt="صورة توضيحية لمنصة Study Hub" onerror="this.style.display='none'" class="hub-banner-img w-full md:w-64 h-28 sm:h-32 object-cover rounded-2xl border border-white/25 bg-royal-900"></div>
+      </div>
+    </section>
+
+    <article aria-label="شريط الإعلانات" class="hub-card tone-card rainbow-spotlight rounded-3xl p-4 sm:p-5 space-y-3" data-spotlight="true">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-lavender-100 text-royal-800 flex items-center justify-center"><i class="ph-bold ph-megaphone text-lg"></i></span><h2 class="text-sm sm:text-base font-extrabold text-royal-950">إعلانات القسم</h2></div>
+       <!-- أزرار التنقل بين الإعلانات السابقة والتالية --> <div class="flex items-center gap-1.5"><button type="button" onclick="prevAd()" aria-label="الإعلان السابق" class="w-9 h-9 rounded-xl bg-lavender-100 hover:bg-royal-800 text-royal-900 hover:text-white flex items-center justify-center"><i class="ph-bold ph-caret-right"></i></button><button type="button" onclick="nextAd()" aria-label="الإعلان التالي" class="w-9 h-9 rounded-xl bg-lavender-100 hover:bg-royal-800 text-royal-900 hover:text-white flex items-center justify-center"><i class="ph-bold ph-caret-left"></i></button></div>
+      </div>
+      <div id="ads-strip-viewport" onpointerdown="handleAdPointerDown(event)" onpointerup="handleAdPointerUp(event)" class="rounded-2xl bg-lavender-50 border border-lavender-200 p-4 sm:p-5 select-none cursor-grab active:cursor-grabbing"><div id="ads-strip-content"></div></div>
+      <div id="ads-strip-dots" class="flex items-center justify-center gap-2 pt-1"></div>
+    </article>
+
+    <div aria-label="أقسام الوصول السريع" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- بطاقة تنقل جدول الكتب المصادر -->  <article class="hub-card tone-card rounded-3xl p-5 flex flex-col justify-between gap-4" data-spotlight="true"><div class="space-y-2"><div class="w-10 h-10 rounded-2xl bg-lavender-100 text-royal-800 flex items-center justify-center"><i class="ph-bold ph-books text-xl"></i></div><h2 class="text-base sm:text-lg font-extrabold text-royal-950"><span class="typing-text" aria-live="polite" data-phrases='["الجداول والكتب والمصادر"]'></span></h2><p class="text-xs sm:text-sm text-gray-600 leading-relaxed">مواد الفصول من الأول إلى الثامن مع رمز المادة والساعات والكتاب والمصدر.</p></div><a href="courses.html" class="hub-btn w-full py-2.5 px-4 rounded-2xl hub-gradient text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2"><span>فتح الجداول والكتب والمصادر</span><i class="ph-bold ph-arrow-left"></i></a></article>
+      <!-- بطاقة تنقل إلى الخطة  --><article class="hub-card tone-card rounded-3xl p-5 flex flex-col justify-between gap-4" data-spotlight="true"><div class="space-y-2"><div class="w-10 h-10 rounded-2xl bg-lavender-100 text-royal-800 flex items-center justify-center"><i class="ph-bold ph-calculator text-xl"></i></div><h2 class="text-base sm:text-lg font-extrabold text-royal-950">
+    <span class="typing-text"
+    aria-live="polite"
+    data-phrases='["الخطة الدراسية وحاسبة النسبة"]'>
+    </span>
+</h2><p class="text-xs sm:text-sm text-gray-600 leading-relaxed">خطة كل فصل، متابعة إنجاز المهام، وحساب النسبة المئوية والتقدير.</p></div><a href="plan.html" class="hub-btn w-full py-2.5 px-4 rounded-2xl bg-lavender-100 hover:bg-royal-800 text-royal-900 hover:text-white border border-lavender-200 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2"><span>فتح الخطة الدراسية وحاسبة النسبة</span><i class="ph-bold ph-arrow-left"></i></a></article>
+    </div>
+
+    <!--لوحة الأدمن  -->
+    <section id="admin-panel" class="hidden space-y-6">
+      <div class="hub-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4"><div><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender-100 text-royal-800 text-xs font-extrabold"><i class="ph-fill ph-shield-check"></i> إدارة منصة Study Hub</span><h2 class="text-xl sm:text-2xl font-extrabold text-royal-950 mt-2">لوحة تحكم الأدمن</h2></div><button type="button" onclick="lockAdminPanel()" class="hub-btn px-4 py-2.5 rounded-2xl bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-extrabold text-xs sm:text-sm">قفل اللوحة</button></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- ضف مادة  -->    <div class="hub-card rounded-3xl p-6 space-y-4"><h3 class="text-base sm:text-lg font-extrabold text-royal-950">إضافة مادة إلى الجداول</h3><form id="new-course-form" class="space-y-3"><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><select id="new-course-sem" class="px-3 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><option value="1">الفصل 1</option><option value="2">الفصل 2</option><option value="3">الفصل 3</option><option value="4">الفصل 4</option><option value="5">الفصل 5</option><option value="6">الفصل 6</option><option value="7">الفصل 7</option><option value="8">الفصل 8</option></select><input id="new-course-code" required placeholder="رمز المادة" class="px-3 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><input id="new-course-hours" type="number" min="1" max="8" required placeholder="الساعات" class="px-3 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"></div><input id="new-course-name" required placeholder="اسم المادة" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><input id="new-course-book" required placeholder="اسم الكتاب" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><input id="new-course-source" required placeholder="المصدر أو وصف المرجع" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><button class="hub-btn w-full py-2.5 rounded-2xl hub-gradient text-white font-extrabold text-sm">حفظ المادة</button></form></div>
+        <div class="hub-card rounded-3xl p-6 space-y-4"><h3 class="text-base sm:text-lg font-extrabold text-royal-950">نشر إعلان جديد</h3><form id="new-ad-form" class="space-y-3"><input id="new-ad-tag" required placeholder="تصنيف الإعلان" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><input id="new-ad-title" required placeholder="عنوان الإعلان" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><textarea id="new-ad-desc" rows="3" required placeholder="نص الإعلان" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"></textarea><button class="hub-btn w-full py-2.5 rounded-2xl hub-gradient text-white font-extrabold text-sm">نشر الإعلان</button></form></div>
+      </div>
+    <!-- عرض قائمة المواد في لوحة الأدمن -->  <div class="hub-card rounded-3xl p-6 space-y-4"><div class="flex flex-wrap items-center justify-between gap-3"><h3 class="text-base sm:text-lg font-extrabold text-royal-950">إدارة مواد الفصول</h3><select id="admin-manage-sem" class="px-3.5 py-2 rounded-xl bg-lavender-50 border border-lavender-200 text-sm font-bold"><option value="1">الفصل 1</option><option value="2">الفصل 2</option><option value="3">الفصل 3</option><option value="4">الفصل 4</option><option value="5">الفصل 5</option><option value="6">الفصل 6</option><option value="7">الفصل 7</option><option value="8">الفصل 8</option></select></div><div id="admin-courses-list" class="space-y-2"></div></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="hub-card rounded-3xl p-6 space-y-3"><h3 class="font-extrabold text-royal-950">الإعلانات الحالية</h3><div id="admin-ads-list" class="space-y-2.5"></div></div><div class="hub-card rounded-3xl p-6 space-y-3"><h3 class="font-extrabold text-royal-950">اقتراحات الطلاب الواردة</h3><div id="admin-suggestions-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div></div></div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-lavender-200 py-5 mt-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-gray-600"><div class="font-extrabold text-royal-950 flex items-center gap-1.5"><i class="ph-fill ph-graduation-cap text-royal-700 text-lg"></i><span>Study Hub • قسم برمجة وتحليل النظم</span></div><div>جميع الحقوق محفوظة • الفصول الدراسية من 1 إلى 8</div></div></footer>
+<!--  دخول الأدمن -->
+  <div id="admin-passcode-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-royal-950/50 p-4"><div class="hub-card rounded-3xl w-full max-w-md p-6 space-y-4"><div class="flex items-center justify-between"><h2 class="text-lg font-extrabold text-royal-950 flex items-center gap-2"><i class="ph-bold ph-lock-key text-royal-700"></i> دخول لوحة الأدمن</h2><button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-lavender-100 text-royal-900"><i class="ph-bold ph-x"></i></button></div><p class="text-xs sm:text-sm text-gray-600">أدخل الرمز السري للوصول إلى إدارة المواد والإعلانات والاقتراحات.</p><form id="admin-login-form" class="space-y-3"><input type="password" id="admin-passcode-input" required placeholder="أدخل الرمز السري" class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border border-lavender-200 text-sm"><p id="admin-passcode-error" class="hidden text-xs font-bold text-red-600">الرمز السري غير صحيح، حاول مرة أخرى.</p><button class="hub-btn w-full py-2.5 rounded-2xl hub-gradient text-white font-extrabold text-sm">تأكيد الدخول</button></form></div></div>
+  <div id="hub-toast" class="fixed bottom-5 left-5 z-[70] hidden px-4 py-3 rounded-2xl bg-royal-950 text-white text-xs sm:text-sm font-bold shadow-xl items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i><span id="hub-toast-text"></span></div>
+ <!-- ربط وظائف الموقع بملف JavaScript --> <script src="app.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
